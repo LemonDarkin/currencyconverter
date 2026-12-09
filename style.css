@@ -1,0 +1,370 @@
+:root {
+  --bg-page: #F7F4EE;
+  --bg-card: #FFFFFF;
+  --bg-dark: #1A1715;
+  --accent: #F47A42;
+  --accent-dark: #B5491B;
+  --accent-soft: #FDEAE1;
+  --text-main: #181512;
+  --text-muted: #5C554E;
+  --border-light: #E6E0D6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Шапка */
+header {
+  border-bottom: 1px solid var(--border-light);
+  background-color: rgba(247, 244, 238, 0.9);
+  padding: 18px 0;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text-main);
+}
+
+.logo-icon {
+  width: 38px;
+  height: 38px;
+  background-color: var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-main);
+}
+
+.logo-text {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Заголовок страницы */
+.hero {
+  padding: 40px 0 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-dark);
+  margin-bottom: 12px;
+}
+
+.eyebrow-line {
+  width: 24px;
+  height: 1.5px;
+  background-color: var(--accent-dark);
+}
+
+h1 {
+  font-size: clamp(40px, 6vw, 68px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.hero-dot {
+  color: var(--accent-dark);
+}
+
+.hero-desc {
+  max-width: 260px;
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* Основная сетка */
+.grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 24px;
+  padding-bottom: 48px;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Левая карточка расчёта */
+.calc-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.card-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.card-index {
+  font-size: 13px;
+  color: #8A8177;
+}
+
+/* Поля ввода и вывода */
+.input-box {
+  border: 1px solid #C87B57;
+  border-radius: 12px;
+  padding: 16px 18px;
+  background-color: #FFFFFF;
+}
+
+.output-box {
+  border: 1px solid #F2D1C2;
+  border-radius: 12px;
+  padding: 16px 18px;
+  background-color: var(--accent-soft);
+  margin-top: 20px;
+}
+
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.input-box .field-label {
+  color: var(--text-main);
+}
+
+.output-box .field-label {
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.amount-input {
+  width: 100%;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-main);
+  border: 2px solid var(--text-main);
+  border-radius: 10px;
+  padding: 8px 14px;
+  outline: none;
+  background: #FFFFFF;
+  transition: border-color 0.2s;
+}
+
+.amount-input:focus {
+  border-color: var(--accent);
+}
+
+.amount-result {
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--text-main);
+  word-break: break-all;
+}
+
+.divider {
+  border: none;
+  border-top: 1px dashed #D6CFC4;
+  margin: 22px 0 4px;
+}
+
+/* Селект валюты */
+.currency-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background: #FFFFFF;
+  border: 1px solid #DCD5CA;
+  border-radius: 10px;
+  padding: 8px 12px;
+  min-width: 130px;
+  cursor: pointer;
+}
+
+.flag-icon {
+  width: 24px;
+  height: 17px;
+  border-radius: 2px;
+  overflow: hidden;
+  flex-shrink: 0;
+  margin-right: 10px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.08);
+}
+
+.currency-select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: transparent;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+  padding-right: 20px;
+  cursor: pointer;
+  outline: none;
+  width: 100%;
+}
+
+.select-arrow {
+  position: absolute;
+  right: 12px;
+  pointer-events: none;
+  color: var(--text-muted);
+}
+
+/* Быстрая сумма */
+.quick-amounts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.quick-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.preset-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid #E2DBD0;
+  background-color: #FFFFFF;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.preset-btn:hover {
+  border-color: var(--text-main);
+}
+
+.preset-btn.active {
+  background-color: var(--bg-dark);
+  color: #FFFFFF;
+  border-color: var(--bg-dark);
+}
+
+/* Правая тёмная карточка */
+.rate-card {
+  background-color: var(--bg-dark);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.rate-card-top {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #2D2926;
+}
+
+.rate-card-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.diagram-wrap {
+  margin: 26px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.diagram-svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+}
+
+.rate-rows {
+  border-top: 1px solid #2D2926;
+}
+
+.rate-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #2D2926;
+  font-size: 14px;
+}
+
+.rate-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.rate-name {
+  color: #B5ADA5;
+}
+
+.rate-value {
+  color: var(--accent);
+  font-weight: 600;
+}

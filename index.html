@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Обменник — Конвертер валют</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 10h13l-4-4" />
+            <path d="M17 14H4l4 4" />
+          </svg>
+        </div>
+        <span class="logo-text">Обменник</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow mono">
+          <span class="eyebrow-line"></span>
+          <span>Валютный калькулятор</span>
+        </div>
+        <h1>Конвертер валют<span class="hero-dot">.</span></h1>
+      </div>
+      <p class="hero-desc">
+        Введите сумму и выберите валюты. Результат появится сразу.
+      </p>
+    </section>
+
+    <section class="grid">
+      <!-- Левая панель расчёта -->
+      <div class="calc-card">
+        <div>
+          <div class="card-header">
+            <h2 class="card-title">Расчёт обмена</h2>
+            <span class="card-index mono">[ 01 ]</span>
+          </div>
+
+          <div class="input-box">
+            <label for="amountInput" class="field-label">Исходная сумма</label>
+            <div class="field-row">
+              <input
+                type="text"
+                id="amountInput"
+                class="amount-input mono"
+                value="1000"
+                inputmode="decimal"
+                autocomplete="off"
+              />
+              <div class="currency-select-wrap">
+                <span id="fromFlag" class="flag-icon"></span>
+                <select id="fromCurrency" class="currency-select" aria-label="Исходная валюта">
+                  <option value="USD" selected>USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                  <option value="JPY">JPY</option>
+                  <option value="RUB">RUB</option>
+                  <option value="KGS">KGS</option>
+                </select>
+                <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="output-box">
+            <span class="field-label">Итоговая сумма</span>
+            <div class="field-row">
+              <div id="resultOutput" class="amount-result mono">920,00</div>
+              <div class="currency-select-wrap">
+                <span id="toFlag" class="flag-icon"></span>
+                <select id="toCurrency" class="currency-select" aria-label="Целевая валюта">
+                  <option value="USD">USD</option>
+                  <option value="EUR" selected>EUR</option>
+                  <option value="GBP">GBP</option>
+                  <option value="JPY">JPY</option>
+                  <option value="RUB">RUB</option>
+                  <option value="KGS">KGS</option>
+                </select>
+                <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-amounts">
+          <span class="quick-label">Быстрая сумма:</span>
+          <button type="button" class="preset-btn" data-amount="100">100</button>
+          <button type="button" class="preset-btn" data-amount="500">500</button>
+          <button type="button" class="preset-btn active" data-amount="1000">1 000</button>
+          <button type="button" class="preset-btn" data-amount="5000">5 000</button>
+        </div>
+      </div>
+
+      <!-- Правая карточка обменного курса -->
+      <aside class="rate-card">
+        <div class="rate-card-top">
+          <h2 class="rate-card-title">Обменный курс</h2>
+        </div>
+
+        <div class="diagram-wrap">
+          <svg class="diagram-svg" viewBox="0 0 340 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Сетка -->
+            <g stroke="#292522" stroke-width="1">
+              <line x1="20" y1="25" x2="320" y2="25" />
+              <line x1="20" y1="53" x2="320" y2="53" />
+              <line x1="20" y1="81" x2="320" y2="81" />
+              <line x1="20" y1="109" x2="320" y2="109" />
+              <line x1="20" y1="137" x2="320" y2="137" />
+              <line x1="20" y1="165" x2="320" y2="165" />
+
+              <line x1="35" y1="15" x2="35" y2="175" />
+              <line x1="72" y1="15" x2="72" y2="175" />
+              <line x1="109" y1="15" x2="109" y2="175" />
+              <line x1="146" y1="15" x2="146" y2="175" />
+              <line x1="183" y1="15" x2="183" y2="175" />
+              <line x1="220" y1="15" x2="220" y2="175" />
+              <line x1="257" y1="15" x2="257" y2="175" />
+              <line x1="294" y1="15" x2="294" y2="175" />
+            </g>
+
+            <!-- Осевые пунктирные линии -->
+            <line x1="20" y1="95" x2="320" y2="95" stroke="#544E48" stroke-width="1" stroke-dasharray="3 3" />
+            <line x1="170" y1="15" x2="170" y2="175" stroke="#544E48" stroke-width="1" stroke-dasharray="3 3" />
+
+            <!-- Орбита и круг -->
+            <ellipse cx="170" cy="95" rx="108" ry="62" stroke="#4D4741" stroke-width="1" />
+            <circle cx="170" cy="95" r="64" stroke="#6E665E" stroke-width="1" />
+
+            <!-- Точки на орбите -->
+            <circle cx="62" cy="95" r="3" fill="#F47A42" />
+            <circle cx="278" cy="95" r="3" fill="#F47A42" />
+
+            <!-- Плюсы -->
+            <g stroke="#F47A42" stroke-width="1.3">
+              <line x1="48" y1="36" x2="48" y2="48" />
+              <line x1="42" y1="42" x2="54" y2="42" />
+
+              <line x1="286" y1="36" x2="286" y2="48" />
+              <line x1="280" y1="42" x2="292" y2="42" />
+
+              <line x1="298" y1="142" x2="298" y2="154" />
+              <line x1="292" y1="148" x2="304" y2="148" />
+            </g>
+
+            <!-- Стрелка вправо -->
+            <path d="M84 85H222L196 59L206 49L250 93L206 137L196 127L222 101H84V85Z" fill="#F47A42" />
+
+            <!-- Контурная стрелка влево -->
+            <path d="M256 105H124L150 79L140 69L96 113L140 157L150 147L124 121H256V105Z" fill="#1A1715" stroke="#F47A42" stroke-width="1.6" />
+          </svg>
+        </div>
+
+        <div class="rate-rows">
+          <div class="rate-row">
+            <span class="rate-name">Прямой курс</span>
+            <span id="directRate" class="rate-value mono">1 USD = 0,92 EUR</span>
+          </div>
+          <div class="rate-row">
+            <span class="rate-name">Обратный курс</span>
+            <span id="inverseRate" class="rate-value mono">1 EUR = 1,087 USD</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
