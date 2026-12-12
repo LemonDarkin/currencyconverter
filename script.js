@@ -1,106 +1,204 @@
-const ratesToUSD = {
-      USD: 1,
-      EUR: 0.92,
-      GBP: 0.779976,
-      JPY: 149.65,
-      RUB: 91.50,
-      KGS: 86.80
+
+const API_URL = "https://api.frankfurter.dev/v2";
+
+const amountInput = document.getElementById("amount");
+const fromCurrency = document.getElementById("fromCurrency");
+const toCurrency = document.getElementById("toCurrency");
+
+const result = document.getElementById("result");
+const rateText = document.getElementById("rateText");
+const ratesList = document.getElementById("ratesList");
+const errorMessage = document.getElementById("errorMessage");
+const updateTime = document.getElementById("updateTime");
+
+const convertButton = document.getElementById("convertButton");
+const swapButton = document.getElementById("swapButton");
+
+const currencies = [
+    { code: "EUR", name: "Евро", flag: "🇪🇺" },
+    { code: "GBP", name: "Фунт", flag: "🇬🇧" },
+    { code: "JPY", name: "Йена", flag: "🇯🇵" },
+    { code: "RUB", name: "Рубль", flag: "🇷🇺" },
+    { code: "CHF", name: "Франк", flag: "🇨🇭" }
+];
+
+let currentRate = null;
+
+// Форматирование чисел
+function formatNumber(number) {
+    return new Intl.NumberFormat("ru-RU", {
+        maximumFractionDigits: 4
+    }).format(number);
+}
+
+// Получение курса валют
+async function getRate(from, to) {
+    if (from === to) {
+        return {
+            rate: 1,
+            date: new Date().toISOString().slice(0, 10)
+        };
+    }
+
+    const response = await fetch(
+        `${API_URL}/rate/${from.toLowerCase()}/${to.toLowerCase()}`
+    );
+
+    if (!response.ok) {
+        throw new Error("Не удалось получить курс этой валютной пары.");
+    }
+
+    const data = await response.json();
+
+    return {
+        rate: data.rate,
+        date: data.date
     };
+}
 
-    const flags = {
-      USD: `<svg viewBox="0 0 24 17" width="24" height="17">
-              <rect width="24" height="17" fill="#B22234"/>
-              <path d="M0 2.6h24M0 5.2h24M0 7.8h24M0 10.4h24M0 13h24M0 15.6h24" stroke="#FFF" stroke-width="1.3"/>
-              <rect width="11" height="9.2" fill="#3C3B6E"/>
-            </svg>`,
-      EUR: `<svg viewBox="0 0 24 17" width="24" height="17">
-              <rect width="24" height="17" fill="#003399"/>
-              <circle cx="12" cy="8.5" r="4.5" fill="none" stroke="#FFCC00" stroke-width="1.4" stroke-dasharray="1.1 1.25"/>
-            </svg>`,
-      GBP: `<svg viewBox="0 0 24 17" width="24" height="17">
-              <rect width="24" height="17" fill="#012169"/>
-              <path d="M0 0L24 17M24 0L0 17" stroke="#FFF" stroke-width="2.6"/>
-              <path d="M0 0L24 17M24 0L0 17" stroke="#C8102E" stroke-width="1.3"/>
-              <path d="M12 0V17M0 8.5H24" stroke="#FFF" stroke-width="4.2"/>
-              <path d="M12 0V17M0 8.5H24" stroke="#C8102E" stroke-width="2.4"/>
-            </svg>`,
-      JPY: `<svg viewBox="0 0 24 17" width="24" height="17">
-              <rect width="24" height="17" fill="#FFFFFF"/>
-              <circle cx="12" cy="8.5" r="4.2" fill="#BC002D"/>
-            </svg>`,
-      RUB: `<svg viewBox="0 0 24 17" width="24" height="17">
-              <rect width="24" height="5.67" y="0" fill="#FFFFFF"/>
-              <rect width="24" height="5.67" y="5.67" fill="#0039A6"/>
-              <rect width="24" height="5.67" y="11.33" fill="#D52B1E"/>
-            </svg>`,
-      KGS: `<svg viewBox="0 0 24 17" width="24" height="17">
-              <rect width="24" height="17" fill="#E8112D"/>
-              <circle cx="12" cy="8.5" r="3.6" fill="#FFEF00"/>
-            </svg>`
-    };
+// Основная конвертация
+async function convertCurrency() {
+    const amount = Number(amountInput.value);
+    const from = fromCurrency.value;
+    const to = toCurrency.value;
 
-    const amountInput = document.getElementById('amountInput');
-    const fromCurrency = document.getElementById('fromCurrency');
-    const toCurrency = document.getElementById('toCurrency');
-    const fromFlag = document.getElementById('fromFlag');
-    const toFlag = document.getElementById('toFlag');
-    const resultOutput = document.getElementById('resultOutput');
-    const directRateEl = document.getElementById('directRate');
-    const inverseRateEl = document.getElementById('inverseRate');
-    const presetButtons = document.querySelectorAll('.preset-btn');
+    errorMessage.textContent = "";
 
-    function formatNumber(value, minDecimals = 2, maxDecimals = 2) {
-      return new Intl.NumberFormat('ru-RU', {
-        minimumFractionDigits: minDecimals,
-        maximumFractionDigits: maxDecimals
-      }).format(value);
+    if (!Number.isFinite(amount) || amount < 0) {
+        result.textContent = "—";
+        errorMessage.textContent = "Введите корректную сумму.";
+        return;
     }
 
-    function parseAmount(raw) {
-      const cleaned = raw.replace(/\s+/g, '').replace(',', '.');
-      const num = parseFloat(cleaned);
-      return Number.isFinite(num) && num >= 0 ? num : 0;
+    if (amountInput.value.trim() === "") {
+        result.textContent = "—";
+        errorMessage.textContent = "Введите сумму для обмена.";
+        return;
     }
 
-    function updateActivePreset(amount) {
-      presetButtons.forEach((btn) => {
-        const presetVal = Number(btn.dataset.amount);
-        btn.classList.toggle('active', presetVal === amount);
-      });
+    result.textContent = "Загрузка...";
+    rateText.textContent = "Получение курса...";
+
+    try {
+        const data = await getRate(from, to);
+
+        currentRate = data.rate;
+
+        const convertedAmount = amount * currentRate;
+
+        result.textContent = formatNumber(convertedAmount);
+
+        rateText.textContent =
+            `1 ${from} = ${formatNumber(currentRate)} ${to}`;
+
+        updateTime.textContent = `Дата курса: ${data.date}`;
+
+    } catch (error) {
+        result.textContent = "—";
+        rateText.textContent = "Курс недоступен";
+        errorMessage.textContent =
+            "Ошибка: " + error.message +
+            " Возможно, API не поддерживает одну из валют.";
     }
+}
 
-    function calculate() {
-      const from = fromCurrency.value;
-      const to = toCurrency.value;
-      const amount = parseAmount(amountInput.value);
+// Получение списка курсов
+async function loadRates() {
+    ratesList.innerHTML = '<div class="loading">Загружаем курсы...</div>';
 
-      fromFlag.innerHTML = flags[from] || '';
-      toFlag.innerHTML = flags[to] || '';
+    try {
+        const response = await fetch(
+            `${API_URL}/rates?base=USD&quotes=EUR,GBP,JPY,RUB,CHF`
+        );
 
-      const rate = ratesToUSD[to] / ratesToUSD[from];
-      const inverse = ratesToUSD[from] / ratesToUSD[to];
-      const converted = amount * rate;
+        if (!response.ok) {
+            throw new Error("Ошибка загрузки курсов");
+        }
 
-      resultOutput.textContent = formatNumber(converted, 2, 2);
+        const data = await response.json();
 
-      const directDecimals = rate < 1 ? 4 : 2;
-      const inverseDecimals = inverse < 2 ? 3 : 2;
+        ratesList.innerHTML = "";
 
-      directRateEl.textContent = `1 ${from} = ${formatNumber(rate, 2, directDecimals)} ${to}`;
-      inverseRateEl.textContent = `1 ${to} = ${formatNumber(inverse, 2, inverseDecimals)} ${from}`;
+        currencies.forEach(currency => {
+            const currencyRate = data.find(
+                item => item.quote === currency.code
+            );
 
-      updateActivePreset(amount);
+            if (!currencyRate) return;
+
+            const item = document.createElement("div");
+            item.className = "rate-item";
+
+            const left = document.createElement("div");
+            left.className = "rate-left";
+
+            const flag = document.createElement("div");
+            flag.className = "currency-flag";
+            flag.textContent = currency.flag;
+
+            const name = document.createElement("div");
+            name.className = "currency-name";
+
+            const strong = document.createElement("strong");
+            strong.textContent = currency.code;
+
+            const small = document.createElement("small");
+            small.textContent = currency.name;
+
+            name.append(strong, small);
+            left.append(flag, name);
+
+            const value = document.createElement("div");
+            value.className = "rate-value";
+            value.textContent = formatNumber(currencyRate.rate);
+
+            item.append(left, value);
+            ratesList.appendChild(item);
+        });
+
+        updateTime.textContent =
+            `Дата курса: ${data[0]?.date || "недоступна"}`;
+
+    } catch (error) {
+        ratesList.innerHTML =
+            '<div class="loading">Не удалось загрузить курсы валют.</div>';
     }
+}
 
-    amountInput.addEventListener('input', calculate);
-    fromCurrency.addEventListener('change', calculate);
-    toCurrency.addEventListener('change', calculate);
+// Обмен валют местами
+swapButton.addEventListener("click", () => {
+    const oldFrom = fromCurrency.value;
 
-    presetButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        amountInput.value = btn.dataset.amount;
-        calculate();
-      });
+    fromCurrency.value = toCurrency.value;
+    toCurrency.value = oldFrom;
+
+    convertCurrency();
+});
+
+// Кнопка конвертации
+convertButton.addEventListener("click", convertCurrency);
+
+// Автоматический пересчёт при изменениях
+amountInput.addEventListener("input", convertCurrency);
+
+fromCurrency.addEventListener("change", convertCurrency);
+toCurrency.addEventListener("change", convertCurrency);
+
+// Быстрые суммы
+document.querySelectorAll(".quick-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        amountInput.value = button.dataset.amount;
+
+        document.querySelectorAll(".quick-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        convertCurrency();
     });
+});
 
-    calculate();
+// Запуск проекта
+loadRates();
+convertCurrency();
